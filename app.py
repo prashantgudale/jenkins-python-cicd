@@ -7,7 +7,7 @@ def home():
     return jsonify({
         "application": "Jenkins GitHub CI/CD Demo",
         "message": "Welcome to Python Flask Application",
-        "version": "1.0",
+        "version": "1.1",
         "status": "Running"
     })
 
