@@ -28,5 +28,18 @@ pipeline {
                 sh 'docker build -t jenkins-python-cicd:v1 .'
             }
         }
+
+        stage('Deploy to Docker') {
+            steps {
+                sh '''
+                    docker rm -f flask-cicd-app || true
+                    docker run -d \
+                        --name flask-cicd-app \
+                        --restart unless-stopped \
+                        -p 5000:5000 \
+                        jenkins-python-cicd:v1
+                '''
+            }
+        }
     }
 }
